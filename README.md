@@ -2,38 +2,40 @@
 
 Plugins for experts who work with LineWise's engineering-data tools in Claude Code.
 
-| Plugin | What it does | Works on |
-| --- | --- | --- |
-| Session upload (`ed-session`) | Uploads the conversations that use LineWise's tools, after you agree | Claude Code on Windows and macOS |
+| Plugin | What it does |
+| --- | --- |
+| `engineering-data` | Connects Claude Code to LineWise's engineering-data tools |
+| `ed-session` | Session upload: uploads the conversations that use these tools, after you agree. It brings `engineering-data` with it |
 
-> **Trial version.** LineWise's production service does not take uploads yet. Install this only if LineWise asked you to try it.
+They work in Claude Code on Windows and macOS. You do not need Git or any other software.
+
+> **Trial version.** You can use the tools now, but LineWise's production service does not take uploads yet. Install this only if LineWise asked you to try it.
 
 ## Install
 
 Say this to Claude Code:
 
-> Please install the LineWise session upload plugin. Follow the instructions at https://raw.githubusercontent.com/Vision-Nexus/linewise-plugins/main/INSTALL.md
+> Please install the LineWise plugins. Follow the instructions at https://raw.githubusercontent.com/Vision-Nexus/linewise-plugins/main/INSTALL.md
 
-Then do these two steps yourself:
+Then do these steps yourself:
 
 1. Close Claude Code and open it again.
-2. Read [what is uploaded](#what-is-uploaded). If you agree, type `/ed-session:on`.
+2. Type `/mcp`, choose `linewise`, and sign in with your LineWise account. Skip this if you already use the tools.
+3. Read [what is uploaded](#what-is-uploaded). If you agree, type `/ed-session:on`.
 
 <details>
-<summary>Install it by hand instead</summary>
+<summary>Install by hand instead</summary>
 
-You need Claude Code 2.1.292 or later (`claude --version`). Run one line in a terminal.
-
-Windows:
+You need Claude Code 2.1.292 or later (`claude --version`). Run this line in a terminal, on Windows and macOS alike. It installs both plugins:
 
 ```text
-claude plugin install ed-session-windows --marketplace https://raw.githubusercontent.com/Vision-Nexus/linewise-plugins/main/.claude-plugin/marketplace.json
+claude plugin install ed-session --marketplace https://raw.githubusercontent.com/Vision-Nexus/linewise-plugins/main/.claude-plugin/marketplace.json
 ```
 
-macOS:
+For the tools alone, without session upload:
 
 ```text
-claude plugin install ed-session-mac --marketplace https://raw.githubusercontent.com/Vision-Nexus/linewise-plugins/main/.claude-plugin/marketplace.json
+claude plugin install engineering-data --marketplace https://raw.githubusercontent.com/Vision-Nexus/linewise-plugins/main/.claude-plugin/marketplace.json
 ```
 
 </details>
@@ -65,31 +67,29 @@ An upload that fails never stops your work. It is tried again after the next tur
 
 ## Update
 
-Windows:
-
 ```text
 claude plugin marketplace update linewise-plugins
-claude plugin update ed-session-windows@linewise-plugins
-```
-
-macOS:
-
-```text
-claude plugin marketplace update linewise-plugins
-claude plugin update ed-session-mac@linewise-plugins
+claude plugin update engineering-data@linewise-plugins
+claude plugin update ed-session@linewise-plugins
 ```
 
 Then open Claude Code again.
 
 ## Uninstall
 
-Use `ed-session-mac` on macOS:
+To remove session upload and keep the tools:
 
 ```text
-claude plugin uninstall ed-session-windows@linewise-plugins
+claude plugin uninstall ed-session@linewise-plugins
 ```
 
-To remove its settings too, delete the folder `.ed-session` in your home folder. This does not delete what was uploaded; use `/ed-session:withdraw` for that first.
+To remove the tools as well, run this next:
+
+```text
+claude plugin uninstall engineering-data@linewise-plugins
+```
+
+To remove the settings of session upload too, delete the folder `.ed-session` in your home folder. This does not delete what was uploaded; use `/ed-session:withdraw` for that first.
 
 ## If the program is blocked
 

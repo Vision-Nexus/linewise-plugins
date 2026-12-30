@@ -1,7 +1,7 @@
 ---
 description: Upload conversations again after a pause
 disable-model-invocation: true
-allowed-tools: Bash(ed-session resume)
+allowed-tools: Bash(ed-session resume), PowerShell(ed-session resume)
 ---
 
 !`ed-session resume`

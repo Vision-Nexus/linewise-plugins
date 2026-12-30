@@ -32,8 +32,13 @@ $start = $events | Where-Object { $_.subtype -eq 'init' } | Select-Object -First
 $start.mcp_servers | ForEach-Object { Write-Host "mcp $($_.name): $($_.status)" }
 Check "the MCP server is known" (@($start.mcp_servers.name) -contains 'plugin:engineering-data:linewise')
 Check "the commands are known" (@($start.slash_commands) -contains 'ed-session:on')
-$agreed = (Test-Path $settings) -and (Get-Content $settings -Raw | ConvertFrom-Json).agreed
-Check "/ed-session:on reaches the program" $agreed
-if (-not $agreed) { $events | Select-Object -Last 3 | ConvertTo-Json -Depth 8 | Write-Host }
+function Setting([string]$name) { (Test-Path $settings) -and (Get-Content $settings -Raw | ConvertFrom-Json).$name }
+Check "/ed-session:on reaches the program" (Setting 'agreed')
+if (-not (Setting 'agreed')) { $events | Select-Object -Last 3 | ConvertTo-Json -Depth 8 | Write-Host }
+Events '/ed-session:pause' | Out-Null
+Check "/ed-session:pause reaches the program" (Setting 'paused')
+Events '/ed-session:resume' | Out-Null
+Check "/ed-session:resume reaches the program" (-not (Setting 'paused'))
 
 if ($failed) { Write-Host "failed: $($failed -join '; ')"; exit 1 }
+exit 0
