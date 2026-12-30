@@ -5,7 +5,7 @@
     $ProgressPreference = 'SilentlyContinue'
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-    $url = 'https://github.com/Vision-Nexus/linewise-plugins/releases/download/codex-v0.1.1-rc.1/linewise-codex.zip'
+    $url = 'https://github.com/Vision-Nexus/linewise-plugins/releases/download/codex-v0.1.1/linewise-codex.zip'
     $sha256 = '17faa9ba53679ed3ed77a141f28c23f4b4b03c74de8b3f5ef627231328384f60'
     $mcp = 'https://mcp.eng.linewise.io/mcp'
     $folder = Join-Path $HOME '.linewise\codex-plugins'

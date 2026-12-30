@@ -3,7 +3,7 @@
 # Codex installs plugins only from a Git repository or a folder, so this puts the folder in place.
 set -eu
 
-url=https://github.com/Vision-Nexus/linewise-plugins/releases/download/codex-v0.1.1-rc.1/linewise-codex.zip
+url=https://github.com/Vision-Nexus/linewise-plugins/releases/download/codex-v0.1.1/linewise-codex.zip
 sha256=17faa9ba53679ed3ed77a141f28c23f4b4b03c74de8b3f5ef627231328384f60
 mcp=https://mcp.eng.linewise.io/mcp
 folder=$HOME/.linewise/codex-plugins
