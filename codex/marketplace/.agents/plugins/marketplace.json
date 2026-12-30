@@ -1,0 +1,32 @@
+{
+  "name": "linewise-plugins",
+  "interface": {
+    "displayName": "LineWise"
+  },
+  "plugins": [
+    {
+      "name": "engineering-data",
+      "source": {
+        "source": "local",
+        "path": "./plugins/engineering-data"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Engineering"
+    },
+    {
+      "name": "ed-session",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ed-session"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Engineering"
+    }
+  ]
+}

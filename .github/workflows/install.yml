@@ -15,6 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  CODEX_FOLDER: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/codex
   MARKETPLACE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/.claude-plugin/marketplace.json
 
 jobs:
@@ -70,3 +71,32 @@ jobs:
       - name: Install the plugins and start them
         shell: pwsh
         run: ./scripts/test-install.ps1 $env:MARKETPLACE
+
+  codex:
+    name: Codex, ${{ matrix.system }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Windows without Git, runner: windows-latest }
+          - { system: "macOS, Apple silicon", runner: macos-latest }
+          - { system: "macOS, Intel", runner: macos-15-intel }
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Codex
+        run: npm install --global @openai/codex
+
+      - name: Hide Git
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Rename-Item 'C:\Program Files\Git' 'Git-hidden'
+          $path = ($env:PATH -split ';' | Where-Object { $_ -notmatch '\\Git\\|msys|mingw|cygwin' }) -join ';'
+          "PATH=$path" >> $env:GITHUB_ENV
+
+      - name: Install the plugins and start them
+        shell: pwsh
+        run: ./scripts/test-codex.ps1 $env:CODEX_FOLDER
