@@ -11,7 +11,7 @@
       "description": "Connects Claude Code to LineWise's engineering-data tools",
       "source": {
         "source": "archive",
-        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/engineering-data-v0.1.0-rc.2/engineering-data.zip",
+        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/engineering-data-v0.1.0/engineering-data.zip",
         "sha256": "5d1504d5e2c383bfde2f08ef906873ce624dfea0d556fc39291813c17d67e100"
       }
     },
@@ -21,7 +21,7 @@
       "description": "Uploads conversations that use LineWise's engineering-data tools, after you agree. Brings the engineering-data plugin with it",
       "source": {
         "source": "archive",
-        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/ed-session-v0.1.1-rc.2/ed-session.zip",
+        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/ed-session-v0.1.1/ed-session.zip",
         "sha256": "ee96e7f4fc6f8931e2c6e7ca7f6843b12070351dea8adbd59fede148adcba41b"
       }
     }
