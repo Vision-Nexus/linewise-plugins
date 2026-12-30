@@ -1,0 +1,72 @@
+name: Install
+
+# Installs the plugins on clean computers from the public address of the commit, as an expert does.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MARKETPLACE: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.event.pull_request.head.sha || github.sha }}/.claude-plugin/marketplace.json
+
+jobs:
+  windows:
+    name: Windows, ${{ matrix.git }} Git
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        git: [with, without]
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Hide Git
+        if: matrix.git == 'without'
+        shell: pwsh
+        run: |
+          Rename-Item 'C:\Program Files\Git' 'Git-hidden'
+          $path = ($env:PATH -split ';' | Where-Object { $_ -notmatch '\\Git\\|msys|mingw|cygwin' }) -join ';'
+          "PATH=$path" >> $env:GITHUB_ENV
+
+      - name: Install Claude Code
+        shell: pwsh
+        run: |
+          Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression
+          "$HOME\.local\bin" >> $env:GITHUB_PATH
+
+      - name: Install the plugins and start them
+        shell: pwsh
+        run: |
+          "git: $((Get-Command git -ErrorAction SilentlyContinue).Source); bash: $((Get-Command bash -ErrorAction SilentlyContinue).Source)"
+          ./scripts/test-install.ps1 $env:MARKETPLACE
+
+  macos:
+    name: macOS, ${{ matrix.chip }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { chip: Apple silicon, runner: macos-latest }
+          - { chip: Intel, runner: macos-15-intel }
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install the plugins and start them
+        shell: pwsh
+        run: ./scripts/test-install.ps1 $env:MARKETPLACE

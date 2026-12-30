@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "linewise": {
+      "type": "http",
+      "url": "https://mcp.eng.linewise.io/mcp"
+    }
+  }
+}
