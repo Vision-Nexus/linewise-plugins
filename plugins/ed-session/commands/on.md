@@ -1,9 +1,9 @@
 ---
 description: Agree that conversations which use the engineering-data tools are uploaded to LineWise
 disable-model-invocation: true
-allowed-tools: Bash("${CLAUDE_PLUGIN_ROOT}/bin/ed-session.exe" on)
+allowed-tools: Bash(ed-session on)
 ---
 
-!`"${CLAUDE_PLUGIN_ROOT}/bin/ed-session.exe" on`
+!`ed-session on`
 
 Show the user the text above unchanged, and do nothing else.

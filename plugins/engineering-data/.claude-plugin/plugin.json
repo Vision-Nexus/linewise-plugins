@@ -1,0 +1,8 @@
+{
+  "name": "engineering-data",
+  "version": "0.1.0",
+  "description": "Connects Claude Code to LineWise's engineering-data tools",
+  "author": {
+    "name": "LineWise"
+  }
+}

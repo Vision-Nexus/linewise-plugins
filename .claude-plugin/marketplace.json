@@ -6,23 +6,23 @@
   },
   "plugins": [
     {
-      "name": "ed-session-windows",
-      "displayName": "LineWise session upload (Windows)",
-      "description": "For Windows. Uploads conversations that use LineWise's engineering-data tools, after you agree",
+      "name": "engineering-data",
+      "displayName": "LineWise engineering-data tools",
+      "description": "Connects Claude Code to LineWise's engineering-data tools",
       "source": {
         "source": "archive",
-        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/ed-session-v0.1.0/ed-session-windows.zip",
-        "sha256": "c333e4271206f34683503688b51a39b972d66d28cc2f347e8c0398428d7f3620"
+        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/engineering-data-v0.1.0-rc.1/engineering-data.zip",
+        "sha256": "211356648883f9ecc6d953360de7e02cf8d9151eb2ddd61075a0fc410cd16686"
       }
     },
     {
-      "name": "ed-session-mac",
-      "displayName": "LineWise session upload (macOS)",
-      "description": "For macOS. Uploads conversations that use LineWise's engineering-data tools, after you agree",
+      "name": "ed-session",
+      "displayName": "LineWise session upload",
+      "description": "Uploads conversations that use LineWise's engineering-data tools, after you agree. Brings the engineering-data plugin with it",
       "source": {
         "source": "archive",
-        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/ed-session-v0.1.0/ed-session-mac.zip",
-        "sha256": "f3291cca0699b221fa8500c4c234c7b5e0d4dd13fd013c5d1ef5fec5ad7c6f5a"
+        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/ed-session-v0.1.1-rc.1/ed-session.zip",
+        "sha256": "24e4a4e9f9a47b45450e19d83a1b5163e565c46b2556f0afdf82e55299b30858"
       }
     }
   ]
