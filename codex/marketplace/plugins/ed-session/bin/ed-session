@@ -1,0 +1,10 @@
+#!/bin/sh
+# Starts the program for this system. Windows starts ed-session.exe directly, or from here in Git Bash.
+# A hook must never stop the user's work, so a system without a program ends with 0.
+here=$(dirname "$0")
+case "$(uname -s)" in
+Darwin) exec "$here/ed-session-mac" "$@" ;;
+MINGW* | MSYS* | CYGWIN*) exec "$here/ed-session.exe" "$@" ;;
+esac
+echo "ed-session does not support this system yet." >&2
+exit 0

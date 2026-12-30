@@ -1,0 +1,9 @@
+{
+  "name": "engineering-data",
+  "version": "0.1.0",
+  "description": "Connects Codex to LineWise's engineering-data tools",
+  "author": {
+    "name": "LineWise"
+  },
+  "mcpServers": "./.mcp.json"
+}
