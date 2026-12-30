@@ -1,0 +1,29 @@
+{
+  "name": "linewise-plugins",
+  "description": "LineWise plugins for experts who work with the engineering-data tools",
+  "owner": {
+    "name": "LineWise"
+  },
+  "plugins": [
+    {
+      "name": "ed-session-windows",
+      "displayName": "LineWise session upload (Windows)",
+      "description": "For Windows. Uploads conversations that use LineWise's engineering-data tools, after you agree",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/ed-session-v0.1.0/ed-session-windows.zip",
+        "sha256": "c333e4271206f34683503688b51a39b972d66d28cc2f347e8c0398428d7f3620"
+      }
+    },
+    {
+      "name": "ed-session-mac",
+      "displayName": "LineWise session upload (macOS)",
+      "description": "For macOS. Uploads conversations that use LineWise's engineering-data tools, after you agree",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/Vision-Nexus/linewise-plugins/releases/download/ed-session-v0.1.0/ed-session-mac.zip",
+        "sha256": "f3291cca0699b221fa8500c4c234c7b5e0d4dd13fd013c5d1ef5fec5ad7c6f5a"
+      }
+    }
+  ]
+}

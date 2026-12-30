@@ -1,0 +1,8 @@
+{
+  "name": "ed-session",
+  "version": "0.1.0",
+  "description": "Uploads conversations that use LineWise's engineering-data tools, after the expert agrees",
+  "author": {
+    "name": "LineWise"
+  }
+}

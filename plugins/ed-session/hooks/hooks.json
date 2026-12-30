@@ -1,0 +1,97 @@
+{
+  "description": "Uploads conversations that use LineWise's engineering-data tools, after the expert agrees",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/ed-session.exe",
+            "args": [
+              "hook",
+              "claude-code"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__.+__(list_kinds|create_upload|submit_task|get_task|list_tasks|cancel_task|get_result|create_case|list_cases|update_case|assign_case|describe_pools|create_handler_draft|update_handler_draft|publish_handler_draft|list_kind_versions|activate_kind_version)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/ed-session.exe",
+            "args": [
+              "hook",
+              "claude-code"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "^mcp__.+__(list_kinds|create_upload|submit_task|get_task|list_tasks|cancel_task|get_result|create_case|list_cases|update_case|assign_case|describe_pools|create_handler_draft|update_handler_draft|publish_handler_draft|list_kind_versions|activate_kind_version)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/ed-session.exe",
+            "args": [
+              "hook",
+              "claude-code"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/ed-session.exe",
+            "args": [
+              "hook",
+              "claude-code"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/ed-session.exe",
+            "args": [
+              "hook",
+              "claude-code"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/bin/ed-session.exe",
+            "args": [
+              "hook",
+              "claude-code"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
